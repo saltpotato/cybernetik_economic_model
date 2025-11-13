@@ -1,0 +1,43 @@
+flowchart TD
+
+    %% --- PRODUKTIONSKERN ---
+    A[Bevölkerung] --> B[Arbeitende]
+    A --> C[Automaten / Maschinen]
+
+    C --> D[Automaten-Leistungsfaktor]
+    D --> E[Output der Automaten]
+
+    B --> F[Output menschliche Arbeit]
+
+    E --> G[Gesamtproduktionskapazität]
+    F --> G
+
+    %% --- WARENSTRÖME ---
+    G --> H[Warenangebot]
+    H --> I[Konsum]
+    H --> J[Export]
+
+    J --> K[Importierte Waren]
+    K --> I
+
+    %% --- KYBERNETISCHE FEEDBACKSCHLEIFEN ---
+    %% Nachfrage → Produktion
+    I -->|Nachfragesignal| G
+
+    %% Marktsättigung → Automatisierung
+    I -->|Marktsättigung| D
+
+    %% Ressourcenbeschränkung → Automaten
+    G -->|Ressourcenverbrauch / Knappheit| C
+
+    %% Einkommen ↔ Konsum
+    L[Einkommensverteilung] --> I
+    I -->|Steuern / Umverteilung| L
+
+    %% Politisch-soziale Stabilität
+    L --> M[Systemstabilität]
+    M -->|Politische Anpassungen| A
+
+    %% Außenhandels-Feedback
+    K -->|Handelsbilanz| M
+    M -->|Industriepolitik| C
